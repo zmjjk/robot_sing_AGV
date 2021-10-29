@@ -12,10 +12,10 @@
         6. 项目中的几个.vscode文件中包含项目所在路径，clone后若出现问题要修改路径
 	7. 代码 clone 到本地后可能会出现错误，如实现 path_plan 功能时在 map Frame下机器人无法正常显示；slam07 建图时只能在启动的一瞬间建立一张图，无法后续建图等错误。
 		目前未找到相关原因，可以发布静态坐标转换暂时解决问题：
-<<<<<<< HEAD
-<launch>
-	<node pkg="tf" type="static_transform_publisher" name="map_to_odom" args="0.0 0.0 0.0 0 0 0.0 /map /odom 1000"/>
-</launch>
+		<launch>
+			<node pkg="tf" type="static_transform_publisher" name="map_to_odom" args="0.0 0.0 0.0 0 0 0.0 /map /odom 1000"/>
+		</launch>
+
 
 ###  部分功能介绍：
 	1. WEB 端地图显示及导航点设置：
