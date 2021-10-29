@@ -1,0 +1,5 @@
+# build
+*/catkin/build/
+# devel
+*/catkin/devel/
+

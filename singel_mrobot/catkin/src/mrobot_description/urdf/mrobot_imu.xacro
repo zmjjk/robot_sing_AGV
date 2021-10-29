@@ -1,0 +1,33 @@
+<robot name="my_sensors"
+    xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:property name="imu_radius" value="0.02"/>
+    <xacro:property name="imu_m" value="0.001"/>
+
+    <link name="imu_link">
+        <xacro:sphere_inertial_matrix m="${imu_m}" r="${imu_radius}" />
+        <visual>
+            <geometry>
+                <sphere radius="${imu_radius}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="blue" />
+        </visual>
+        <collision>
+            <geometry>
+                <sphere radius="${imu_radius}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <joint name="imu2base_link_up" type="fixed">
+        <parent link="base_link_up" />
+        <child link="imu_link" />
+        <origin xyz="0 0 0" />
+    </joint>
+    <gazebo reference="imu_link">
+        <material>Gazebo/Blue</material>
+    </gazebo>
+
+</robot>

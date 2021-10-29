@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+
+  <script type="text/javascript"
+    src="http://static.robotwebtools.org/EventEmitter2/current/eventemitter2.min.js"></script>
+  <script type="text/javascript" src="http://static.robotwebtools.org/roslibjs/current/roslib.min.js"></script>
+
+  <script type="text/javascript" type="text/javascript">
+    // Connecting to ROS
+    // -----------------
+
+    var ros = new ROSLIB.Ros({
+      url: 'ws://localhost:9090'
+    });
+
+    // Creating a actionlib client
+    // -----------------
+
+    var ac = new ROSLIB.ActionClient({
+      ros: ros,
+      serverName: '/move_base',
+      // actionName: 'actionlib_tutorials/Tutorials/SimpleActionClient'
+      actionName: 'move_base_msgs/MoveBaseAction'
+    });
+
+    ros.on('connection', function () {
+      console.log('Connected to websocket server.');
+    });
+
+    ros.on('error', function (error) {
+      console.log('Error connecting to websocket server: ', error);
+    });
+
+    ros.on('close', function () {
+      console.log('Connection to websocket server closed.');
+    });
+
+    // Setting params value
+    // ---------------------------------
+
+    var xValue = new ROSLIB.Param({
+      ros: ros,
+      name: 'x_value'
+    });
+
+    xValue.set(2.2);
+    var x_value;
+    xValue.get(function (value) {
+      console.log('x_value: ' + value);
+    });
+
+    var yValue = new ROSLIB.Param({
+      ros: ros,
+      name: 'y_value'
+    });
+
+    yValue.set(2.2);
+    var y_value;
+    yValue.get(function (value) {
+      console.log('y_value: ' + value);
+    });
+
+    // Publishing a Topic
+    // ----------------------
+
+    var setGoal = new ROSLIB.Topic({
+      ros: ros,
+      name: '/setGoal',
+      messageType: 'move_base_msgs/MoveBaseGoal'
+    });
+
+    var goalMes = new ROSLIB.Message({
+      target_pose:{
+        header:{
+          //stamp : ????
+          frame_id : "map"
+        },
+        pose:{
+            position:{
+              // x : x_value,
+              x : 2.2,
+              // y : y_value,
+              y : 2.2,
+              z : 0
+            },
+            orientation:{
+              x : 0.000,
+              y : 0.000,
+              z : 0.012,
+              w : 0.999
+            }
+        }
+      }
+    });
+
+    setGoal.publish(goalMes);
+    var goal = new ROSLIB.Goal({
+      actionClient: ac,
+      goalMessage : goalMes
+    });
+
+    var bool = goal.send();
+    if(bool){
+      console.log('Goal send .');
+    }
+
+  </script>
+</head>
+
+<body>
+  <h1>Simple roslib Example</h1>
+  <p>Check your Web Console for output.</p>
+</body>
+
+</html>

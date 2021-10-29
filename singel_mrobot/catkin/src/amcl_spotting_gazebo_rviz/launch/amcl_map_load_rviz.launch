@@ -1,0 +1,15 @@
+<launch>
+    <!-- 加载地图服务 -->
+    <!-- 将地图文件封装到参数 -->
+    <arg name="map" default="nav.yaml" /> <!--保存的地图文件名-->
+    <!-- 运行地图服务器，并且加载设置的地图-->
+    <node name="map_server" pkg="map_server" type="map_server" args="$(find slam_map_gazebo_rviz)/map/$(arg map)"/>
+
+    <!-- 启动AMCL节点 -->
+    <include file="$(find amcl_spotting_gazebo_rviz)/launch/amcl_config.launch" />
+
+    <!-- 运行rviz -->
+    <node pkg="joint_state_publisher" name="joint_state_publisher" type="joint_state_publisher" />
+    <node pkg="robot_state_publisher" name="robot_state_publisher" type="robot_state_publisher" />
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find amcl_spotting_gazebo_rviz)/config/amcl.rviz" />
+</launch>

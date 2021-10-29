@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+
+<script type="text/javascript" src="http://static.robotwebtools.org/EventEmitter2/current/eventemitter2.min.js"></script>
+<script type="text/javascript" src="http://static.robotwebtools.org/roslibjs/current/roslib.min.js"></script>
+
+<script type="text/javascript" type="text/javascript">
+  // Connecting to ROS
+  // -----------------
+
+  var ros = new ROSLIB.Ros({
+    url : 'ws://localhost:9090'
+  });
+
+  ros.on('connection', function() {
+    console.log('Connected to websocket server.');
+  });
+
+  ros.on('error', function(error) {
+    console.log('Error connecting to websocket server: ', error);
+  });
+ 
+  ros.on('close', function() {
+    console.log('Connection to websocket server closed.');
+  });
+
+
+// Calling a service
+// -----------------
+
+
+
+
+
+
+
+
+
+// Setting params value
+// ---------------------------------
+
+  var xValue = new ROSLIB.Param({
+    ros : ros,
+    name : 'x_value'
+  });
+
+  xValue.set(2.2);
+  xValue.get(function(value) {
+    console.log('x_value: ' + value);
+  });
+
+  var yValue = new ROSLIB.Param({
+    ros : ros,
+    name : 'y_value'
+  });
+
+  yValue.set(2.2);
+  yValue.get(function(value) {
+    console.log('y_value: ' + value);
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</head>
+ 
+<body>
+  <h1>Simple roslib Example</h1>
+  <p>Check your Web Console for output.</p>
+</body>
+</html>

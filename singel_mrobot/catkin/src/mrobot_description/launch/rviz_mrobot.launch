@@ -1,0 +1,16 @@
+<launch>
+    <!-- 启动 rviz -->
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find mrobot_description)/config/mrobot.rviz" />
+
+    <arg name="model" default="'$(find mrobot_description)/urdf/mrobot.xacro'" />
+    <param name="robot_description" command="$(find xacro)/xacro $(arg model)" />
+
+    <!-- 关节以及机器人状态发布节点 -->
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+    <node name="arbotix" pkg="arbotix_python" type="arbotix_driver" output="screen">
+        <rosparam file="$(find show_gazebo_rviz)/config/control.yaml" command="load" />
+        <param name="sim" value="true"/>
+    </node>
+</launch>

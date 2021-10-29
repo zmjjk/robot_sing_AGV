@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot name="mrobot_back_laser"
+    xmlns:xacro="http://wiki.ros.org/xacro">
+    <!-- 雷达，与机器人模型中雷达连杆的name相同 -->
+    <gazebo reference="back_laser_link">
+        <sensor type="ray" name="back_rplidar">
+            <pose>0 0 0 0 0 0</pose>
+            <visualize>true</visualize>            <!-- true 为在rviz 中显示雷达射线-->
+            <update_rate>5.5</update_rate>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>                        <!-- 旋转 1 周射线束-->
+                        <resolution>1</resolution>                        <!-- 分辨率（测距射线个数）：若设置为n，则发射每n条射线测距1次-->
+                        <!-- <min_angle>-3</min_angle> -->                     <!-- 单位：弧度 从12点方向逆时针旋转3个弧度-->
+                        <min_angle>-2</min_angle>
+                        <!-- <max_angle>3</max_angle>  -->                    <!-- 单位：弧度 从12点方向顺时针旋转3个弧度-->
+                        <max_angle>2</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.10</min>                    <!-- 采样距离范围 单位：米-->
+                    <max>30.0</max>                    <!-- 采样距离范围 单位：米-->
+                    <resolution>0.01</resolution>                    <!-- 采样距离值的精度 单位：米-->
+                </range>
+                <noise>
+                    <type>gaussian</type>                    <!-- 仿真用的高斯噪音-->
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+            <plugin name="gazebo_rplidar" filename="libgazebo_ros_laser.so">
+                <topicName>/back_scan</topicName>
+                <frameName>back_laser_link</frameName>
+            </plugin>
+        </sensor>
+    </gazebo>
+
+</robot>

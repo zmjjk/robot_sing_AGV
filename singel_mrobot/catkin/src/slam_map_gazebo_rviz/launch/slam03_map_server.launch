@@ -1,0 +1,7 @@
+<launch>
+    <!-- 执行该launch文件，该节点会发布话题：map(nav_msgs/OccupancyGrid)-->
+    <!-- 将要读取的文件封装成参数 -->
+    <arg name="map" default="nav.yaml" />
+    <!-- 运行地图服务器，并且加载设置的地图-->
+    <node name="map_server" pkg="map_server" type="map_server" args="$(find slam_map_gazebo_rviz)/map/$(arg map)"/>
+</launch>

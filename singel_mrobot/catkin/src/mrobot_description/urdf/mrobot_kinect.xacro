@@ -1,0 +1,55 @@
+<robot name="my_sensors"
+    xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:property name="kinect2base_link_up_radius" value="0.04"/>
+    <xacro:property name="kinect2base_link_up_m" value="0.001"/>
+
+    <link name="kinect2base_link_up">
+        <xacro:sphere_inertial_matrix m="${kinect2base_link_up_m}" r="${kinect2base_link_up_radius}" />
+        <visual>
+            <geometry>
+                <sphere radius="${kinect2base_link_up_radius}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="black" />
+        </visual>
+        <collision>
+            <geometry>
+                <sphere radius="${kinect2base_link_up_radius}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <joint name="kinect2base_link_up2base_link_up" type="fixed">
+        <parent link="base_link_up" />
+        <child link="kinect2base_link_up" />
+        <origin xyz="${base_link_up_length / 2  +  kinect2base_link_up_radius } 0 ${base_link_up_height / 2  -  kinect2base_link_up_radius}" />
+    </joint>
+    <gazebo reference="kinect2base_link_up">
+        <material>Gazebo/Grey</material>
+    </gazebo>
+
+    <link name="kinect_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 ${M_PI/2}"/>
+            <geometry>
+                <mesh filename="package://mrobot_description/sensors/kinect/kinect.dae" />
+            </geometry>
+            <material name="black" />
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 ${M_PI/2}"/>
+            <geometry>
+                <mesh filename="package://mrobot_description/sensors/kinect/kinect.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="kinect_joint" type="fixed">
+        <origin xyz="0 0 ${kinect2base_link_up_radius + 0.03} " rpy="0 0 0"/>
+        <parent link="kinect2base_link_up"/>
+        <child link="kinect_link"/>
+    </joint>
+
+</robot>

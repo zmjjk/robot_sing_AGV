@@ -1,0 +1,8 @@
+<!-- 此 launch 文件中，无需调用 map_server 的相关节点，只需要启动 SLAM 节点与 move_base 节点 -->
+<launch>
+    <!-- 启动SLAM节点 7.2.3 -->
+    <include file="$(find slam_map_gazebo_rviz)/launch/slam01_map_build.launch" />
+    <!-- 运行 move_base 节点 7.4.4-->
+    <include file="$(find path_plan)/launch/move_base_start.launch" />
+    <!-- 运行rviz ，nav01_slam.launch已经启动 rviz -->
+</launch>

@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:property name="base_footprint_radius" value="0.001"/>
+
+    <xacro:property name="M_PI" value="3.1415926"/>
+    <xacro:property name="base_link_bottom_from_earth" value="0.09"/>
+
+    <xacro:property name="wheel_radius" value="0.200"/>
+    <xacro:property name="wheel_length" value="0.050"/>
+    <xacro:property name="wheel_m" value="0.05"/>
+    <!--设置驱动轮质量，尽量设置大一点，否则滑动，单位kg-->
+
+    <xacro:property name="support_wheel_radius" value="${base_link_bottom_from_earth  / 2 }"/>
+    <xacro:property name="support_wheel_m" value="0.03"/>
+    <!--设置支撑轮质量，单位kg-->
+
+    <xacro:property name="laser_radius" value="0.080"/>
+    <xacro:property name="laser_length" value="0.017"/>
+    <xacro:property name="laser_m" value="0.05"/>
+
+    <xacro:property name="base_link_length" value="1.183"/>
+    <!--底盘前后长度-->
+    <xacro:property name="base_link_width" value="0.906"/>
+    <!--底盘左右宽度-->
+    <xacro:property name="base_link_height" value="0.225"/>
+    <!--底盘高度-->
+    <xacro:property name="base_link_m" value="0.25"/>
+    <!--设置底盘质量，单位kg-->
+
+    <xacro:property name="base_link_up_length" value="0.92"/>
+    <!--上底盘前后长度-->
+    <xacro:property name="base_link_up_width" value="0.62"/>
+    <!--上底盘左右宽度-->
+    <xacro:property name="base_link_up_height" value="0.225"/>
+    <!--上底盘高度-->
+    <xacro:property name="base_link_up_m" value="0.25"/>
+    <!--设置上底盘质量，单位kg-->
+
+    <xacro:macro name="mrobot_body">
+        <material name="green">
+            <color rgba="0.0 0.8 0.0 0.5"/>
+        </material>
+        <material name="yellow">
+            <color rgba="1 0.4 0 0.5"/>
+        </material>
+        <material name="black">
+            <color rgba="0 0 0 0.95"/>
+        </material>
+        <material name="gray">
+            <color rgba="0.75 0.75 0.75 1"/>
+        </material>
+
+        <link name="base_footprint">
+            <visual>
+                <geometry>
+                    <sphere radius="${base_footprint_radius}" />
+                </geometry>
+            </visual>
+        </link>
+
+        <link name="base_link">
+            <!--根据my_robot_head.xacro文件的宏定义设置底盘惯性矩阵-->
+            <xacro:Box_inertial_matrix m="${base_link_m}" l="${base_link_length}" w="${base_link_width}" h="${base_link_height}" />
+
+            <visual>
+                <origin xyz=" 0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="${base_link_length} ${base_link_width} ${base_link_height}" />
+                </geometry>
+                <material name="green" />
+            </visual>
+
+            <collision>                <!--设置碰撞参数-->
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="${base_link_length} ${base_link_width} ${base_link_height}" />
+                </geometry>
+            </collision>
+        </link>
+
+        <gazebo reference="base_link">            <!--设置base_link颜色-->
+            <material>Gazebo/GreenTransparent</material>
+        </gazebo>
+
+        <joint name="base_link2base_footprint" type="fixed">
+            <parent link="base_footprint" />
+            <child link="base_link" />
+            <origin xyz="0 0 ${base_link_bottom_from_earth + base_link_height / 2 }" />
+        </joint>
+
+        <link name="base_link_up">            <!-- 上底盘-->
+            <xacro:Box_inertial_matrix m="${base_link_up_m}" l="${base_link_up_length}" w="${base_link_up_width}" h="${base_link_up_height}" />
+
+            <visual>
+                <origin xyz=" 0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="${base_link_up_length} ${base_link_up_width} ${base_link_up_height}" />
+                </geometry>
+                <material name="yellow">
+                    <color rgba="1 0.4 0 0.5"/>
+                </material>
+            </visual>
+
+            <collision>                <!--设置碰撞参数-->
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="${base_link_up_length} ${base_link_up_width} ${base_link_up_height}" />
+                </geometry>
+            </collision>
+        </link>
+
+        <gazebo reference="base_link_up">            <!--设置base_link_up颜色-->
+            <material>Gazebo/YellowTransparent</material>
+        </gazebo>
+
+        <joint name="base_link_up2base_link" type="fixed">
+            <parent link="base_link" />
+            <child link="base_link_up" />
+            <origin xyz="0 0 ${base_link_height }" />
+        </joint>
+
+
+        <!-- 驱动轮 -->
+        <xacro:macro name="add_wheels" params="name flag">
+            <link name="${name}_wheel">
+                <visual>
+                    <geometry>
+                        <cylinder radius="${wheel_radius}" length="${wheel_length}" />
+                    </geometry>
+                    <origin xyz="0.0 0.0 0.0" rpy="${M_PI / 2} 0.0 0.0" />
+                    <material name="black" />
+                </visual>
+                <collision>
+                    <geometry>
+                        <cylinder radius="${wheel_radius}" length="${wheel_length}" />
+                    </geometry>
+                    <origin xyz="0.0 0.0 0.0" rpy="${M_PI / 2} 0.0 0.0" />
+                </collision>
+                <xacro:cylinder_inertial_matrix m="${wheel_m}" r="${wheel_radius}" h="${wheel_length}" />
+            </link>
+
+            <joint name="${name}_wheel_joint" type="continuous">
+                <parent link="base_link" />
+                <child link="${name}_wheel" />
+                <origin xyz="0 ${flag *(wheel_length + base_link_width)/2} -${base_link_bottom_from_earth + base_link_height/ 2  - wheel_radius}" rpy="0 0 0"/>
+                <axis xyz="0 1 0" />
+            </joint>
+
+            <gazebo reference="${name}_wheel">
+                <material>Gazebo/Red</material>
+            </gazebo>
+
+        </xacro:macro>
+        <xacro:add_wheels name="left" flag="1" />
+        <xacro:add_wheels name="right" flag="-1" />
+
+        <!-- 支撑轮 -->
+        <xacro:macro name="add_support_wheel" params="name flag">
+            <link name="${name}_wheel">
+                <visual>
+                    <geometry>
+                        <sphere radius="${support_wheel_radius}" />
+                    </geometry>
+                    <origin xyz="0 0 0" rpy="0 0 0" />
+                    <material name="black" />
+                </visual>
+                <collision>
+                    <geometry>
+                        <sphere radius="${support_wheel_radius}" />
+                    </geometry>
+                    <origin xyz="0 0 0" rpy="0 0 0" />
+                </collision>
+                <xacro:sphere_inertial_matrix m="${support_wheel_m}" r="${support_wheel_radius}" />
+            </link>
+
+            <joint name="${name}_wheel2base_link" type="continuous">
+                <parent link="base_link" />
+                <child link="${name}_wheel" />
+                <origin xyz="${flag * (base_link_length / 2 - support_wheel_radius)} 0 ${-(base_link_height / 2 + support_wheel_radius )}" />
+                <axis xyz="1 1 1" />
+            </joint>
+            <gazebo reference="${name}_wheel">
+                <material>Gazebo/Red</material>
+            </gazebo>
+        </xacro:macro>
+
+        <xacro:add_support_wheel name="front" flag="1" />
+        <xacro:add_support_wheel name="back" flag="-1" />
+    </xacro:macro>
+
+</robot>

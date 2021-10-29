@@ -1,0 +1,50 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "",
+        "limitSymbolsToIncludedHeaders": true
+      },
+      "includePath": [
+        "/home/guoxuan/singel_AGV/catkin/devel/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/devel/include/**",
+        "/opt/ros/melodic/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_optimizer/aslam_backend/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_optimizer/aslam_backend_expressions/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_optimizer/aslam_backend_python/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_cameras/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_cameras_april/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_cv_backend/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_cv_backend_python/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_cv_error_terms/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_cv_python/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_cv_serialization/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_imgproc/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_nonparametric_estimation/aslam_splines/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_cv/aslam_time/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_nonparametric_estimation/bsplines/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_offline_calibration/ethz_apriltag2/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_incremental_calibration/incremental_calibration/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_incremental_calibration/incremental_calibration_python/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_offline_calibration/kalibr/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/numpy_eigen/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_boost/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_common/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_eigen/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_kinematics/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_logging/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_matrix_archive/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_opencv/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_property_tree/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_python/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_random/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/Schweizer-Messer/sm_timing/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/aslam_optimizer/sparse_block_matrix/include/**",
+        "/home/guoxuan/ros-d435i/Kalibr_ws/src/Kalibr/suitesparse/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS"
+    }
+  ],
+  "version": 4
+}
