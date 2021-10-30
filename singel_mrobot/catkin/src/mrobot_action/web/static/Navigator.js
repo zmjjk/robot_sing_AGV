@@ -28,7 +28,8 @@ NAV2D.Navigator = function(options) {
   var robot_pose = options.robot_pose || '/robot_pose';
   var serverName = options.serverName || '/move_base';
   var actionName = options.actionName || 'move_base_msgs/MoveBaseAction';
-  var withOrientation = options.withOrientation || false;
+  // var withOrientation = options.withOrientation || false;
+  var withOrientation = options.withOrientation || true;  //  允许设置目标点方向
   var use_image = options.image;
   this.rootObject = options.rootObject || new createjs.Container();
 

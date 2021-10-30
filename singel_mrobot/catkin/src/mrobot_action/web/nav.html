@@ -27,8 +27,8 @@
     // Create the main viewer.
     var viewer = new ROS2D.Viewer({
       divID : 'nav',
-      width : 750, //  
-      height : 600 //  
+      width : 750,
+      height : 600
     });
 
     // Setup the nav client.
@@ -36,7 +36,7 @@
       ros : ros,
       rootObject : viewer.scene,
       viewer : viewer,
-      serverName : '/move_base' //  server改为move_base
+      serverName : '/move_base' //  serverName 改为 move_base
     });
   }
 </script>
