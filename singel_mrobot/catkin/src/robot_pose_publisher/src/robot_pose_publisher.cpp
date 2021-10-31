@@ -47,6 +47,7 @@ int main(int argc, char ** argv)
   // create the listener
   tf::TransformListener listener;
   listener.waitForTransform(map_frame, base_frame, ros::Time(), ros::Duration(1.0));
+  ROS_INFO("created TF listener!");
 
   ros::Rate rate(publish_frequency);
   while (nh.ok())
@@ -80,6 +81,7 @@ int main(int argc, char ** argv)
       // just continue on
     }
 
+    ROS_INFO("pose message published!");
     rate.sleep();
   }
 
