@@ -28,5 +28,5 @@
 		(2)注意：
 			- robot_pose_publishr功能包较简单，没有适合melodic版本的官方下载，可通过源码下载后编译https://github.com/GT-RAIL/robot_pose_publisher
 			- 目前启动 robot_pose_publishr 的方式为 rosrun ，如有必要也可将其加入 launch 文件简化启动过程
-			- mrobot_action/web/static文件夹下的文件可以从网上下载，但在将其导入 nav.html 时要使用绝对路径
+			- mrobot_action/web/static文件夹下的文件可以从网上下载，但在将其导入 nav.html 时一定要使用*绝对路径*
 
