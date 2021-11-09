@@ -45,7 +45,7 @@
       ros : ros,
       tfClient : tfClient,
       // path : 'http://resources.robotwebtools.org/',
-      path : 'package:///mrobot_description/urdf/',
+      path : 'package:///realsense2_description/meshes/d435.dae',
       rootObject : viewer.scene,
       loader : ROS3D.COLLADA_LOADER_2
       // loader : ROS3D.COLLADA_LOADER
