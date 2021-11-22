@@ -24,7 +24,7 @@
 			- roslaunch mrobot_laser_merge laserscan_multi_merger.launch
 			- roslaunch rosbridge_server rosbridge_websocket.launch
 			- 浏览器打开 nav.html
-			- 以及 rosrun robot_pose_publisher robot_pose_publishr
+			- 以及 rosrun robot_pose_publisher robot_pose_publisher
 		(2)注意：
 			- robot_pose_publishr功能包较简单，没有适合melodic版本的官方下载，可通过源码下载后编译https://github.com/GT-RAIL/robot_pose_publisher
 			- 目前启动 robot_pose_publishr 的方式为 rosrun ，如有必要也可将其加入 launch 文件简化启动过程
