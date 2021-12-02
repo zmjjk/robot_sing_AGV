@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ## 本文件为个人测试ros文件
 ### 注意：
 	1. 机器人名暂为mrobot，后期应改为AGV
@@ -18,15 +17,18 @@
 
 
 ###  部分功能介绍：
-	1. WEB 端地图显示及导航点设置：
-		(1)依次执行：roslaunch mrobot_description gazebo_mrobot_house.launch
+	1. 使用Web 端进行简单的地图显示及导航点设置：
+		(1)概述：
+			mrobot_action：功能包为简单roslib测试功能包，主要web功能位于mrobot_Webapp
+		(2)依次执行：roslaunch mrobot_description gazebo_mrobot_house.launch
 			- roslaunch path_plan path_plan.launch
 			- roslaunch mrobot_laser_merge laserscan_multi_merger.launch
 			- roslaunch rosbridge_server rosbridge_websocket.launch
 			- 浏览器打开 nav.html
 			- 以及 rosrun robot_pose_publisher robot_pose_publisher
-		(2)注意：
+		(3)注意：
 			- robot_pose_publishr功能包较简单，没有适合melodic版本的官方下载，可通过源码下载后编译https://github.com/GT-RAIL/robot_pose_publisher
 			- 目前启动 robot_pose_publishr 的方式为 rosrun ，如有必要也可将其加入 launch 文件简化启动过程
 			- mrobot_action/web/static文件夹下的文件可以从网上下载，但在将其导入 nav.html 时一定要使用*绝对路径*
-
+	2. 仿真环境下的Web端手操器：
+		(1)主要参考mrobot_Webapp目录下的readme.md

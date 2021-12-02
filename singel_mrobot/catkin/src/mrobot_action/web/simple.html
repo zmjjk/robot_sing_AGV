@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+
+<script type="text/javascript" src="/home/guoxuan/singel_AGV/singel_mrobot/catkin/src/mrobot_action/web/static/eventemitter2.min.js"></script>
+<script type="text/javascript" src="/home/guoxuan/singel_AGV/singel_mrobot/catkin/src/mrobot_action/web/static/roslib.js"></script>
+
+<script type="text/javascript" type="text/javascript">
+  // Connecting to ROS
+  // -----------------
+
+  var ros_simple = new ROSLIB.Ros({
+    url : 'ws://localhost:9090'
+  });
+
+  ros_simple.on('connection', function() {
+    console.log('Connected to websocket server.');
+  });
+
+  ros_simple.on('error', function(error) {
+    console.log('Error connecting to websocket server: ', error);
+  });
+
+  ros_simple.on('close', function() {
+    console.log('Connection to websocket server closed.');
+  });
+
+  // Publishing a Topic
+  // ------------------
+
+  var mycmdVel = new ROSLIB.Topic({
+    ros : ros_simple,
+    name : '/mycmd_vel',
+    messageType : 'geometry_msgs/Twist'
+  });
+
+  var twist = new ROSLIB.Message({
+    linear : {
+      x : 0.1,
+      y : 0.2,
+      z : 0.3
+    },
+    angular : {
+      x : -0.1,
+      y : -0.2,
+      z : -0.3
+    }
+  });
+  mycmdVel.publish(twist);
+
+</script>
+</head>
+
+<body>
+  <h1>Simple roslib Example</h1>
+  <p>Check your Web Console for output.</p>
+</body>
+</html>
