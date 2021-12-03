@@ -1,0 +1,13 @@
+.joystickBox{
+  width: 200px;
+  height: 300px;
+}
+.front{
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+}
+.back{
+  background-image: url('../../../img/j.png');
+  background-size: cover;
+}

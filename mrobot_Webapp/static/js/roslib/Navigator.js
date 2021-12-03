@@ -28,8 +28,7 @@ NAV2D.Navigator = function(options) {
   var robot_pose = options.robot_pose || '/robot_pose';
   var serverName = options.serverName || '/move_base';
   var actionName = options.actionName || 'move_base_msgs/MoveBaseAction';
-  // var withOrientation = options.withOrientation || false;
-  var withOrientation = options.withOrientation || true;
+  var withOrientation = options.withOrientation || true;  //  允许设置目标点方向
   var use_image = options.image;
   this.rootObject = options.rootObject || new createjs.Container();
 
@@ -77,7 +76,7 @@ NAV2D.Navigator = function(options) {
         });
       } else {
         that.goalMarker = new ROS2D.NavigationArrow({
-          size: 2.5,
+          size: 15,
           strokeSize: 1,
           fillColor: createjs.Graphics.getRGB(255, 64, 128, 0.66),
           pulse: true
@@ -123,9 +122,10 @@ NAV2D.Navigator = function(options) {
     });
   } else {
     robotMarker = new ROS2D.NavigationArrow({
-      size : 2.5,
-      strokeSize : 1,
-      fillColor : createjs.Graphics.getRGB(255, 128, 0, 0.66),
+      size : 2.5, //  机器人标志尺寸
+      strokeSize : 0.2,  // 边框
+      // fillColor : createjs.Graphics.getRGB(255, 128, 0, 0.66),
+      fillColor : createjs.Graphics.getRGB(0, 255, 0, 0.8), //  绿色
       pulse : true
     });
   }
@@ -218,7 +218,7 @@ NAV2D.Navigator = function(options) {
             });
           } else {
             orientationMarker = new ROS2D.NavigationArrow({
-              size : 2.5,
+              size : 25,
               strokeSize : 1,
               fillColor : createjs.Graphics.getRGB(0, 255, 0, 0.66),
               pulse : false

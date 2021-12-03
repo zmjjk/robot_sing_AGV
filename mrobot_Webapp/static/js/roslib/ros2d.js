@@ -234,8 +234,7 @@ ROS2D.OccupancyGridClient = function(options) {
   var that = this;
   options = options || {};
   var ros = options.ros;
-  // var topic = options.topic || '/map';
-  var topic = options.topic || 'map';
+  var topic = options.topic || '/map';
   this.continuous = options.continuous;
   this.rootObject = options.rootObject || new createjs.Container();
 
