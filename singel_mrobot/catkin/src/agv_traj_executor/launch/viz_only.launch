@@ -1,0 +1,43 @@
+<launch>
+    <!-- 强制使用系统真实时间 -->
+    <param name="/use_sim_time" value="false"/>
+
+    <!-- ══ AGV1：在 /agv1 命名空间下发布模型 TF ══ -->
+    <group ns="agv1">
+        <param name="robot_description"
+               command="$(find xacro)/xacro
+                        $(find mrobot_description)/urdf/single_mrobot.xacro
+                        prefix:=agv1"/>
+        <!-- 所有关节为 fixed，不需要 joint_state_publisher -->
+        <node pkg="robot_state_publisher" type="robot_state_publisher"
+              name="robot_state_publisher">
+            <param name="publish_frequency" value="50.0"/>
+        </node>
+    </group>
+
+    <!-- ══ AGV2：在 /agv2 命名空间下发布模型 TF ══ -->
+    <group ns="agv2">
+        <param name="robot_description"
+               command="$(find xacro)/xacro
+                        $(find mrobot_description)/urdf/single_mrobot.xacro
+                        prefix:=agv2"/>
+        <node pkg="robot_state_publisher" type="robot_state_publisher"
+              name="robot_state_publisher">
+            <param name="publish_frequency" value="50.0"/>
+        </node>
+    </group>
+
+    <!-- ══ 地图服务 ══ -->
+    <node name="map_server" pkg="map_server" type="map_server"
+          args="$(find slam_map_gazebo_rviz)/map/nav.yaml" output="screen"/>
+
+    <!-- map → odom 静态 TF（备用） -->
+    <node pkg="tf" type="static_transform_publisher" name="map_to_odom"
+          args="0 0 0 0 0 0 map odom 50"/>
+
+    <!-- ══ RViz ══ -->
+    <node pkg="rviz" type="rviz" name="rviz"
+          args="-d $(find amcl_spotting_gazebo_rviz)/config/amcl.rviz"
+          output="screen"/>
+
+</launch>

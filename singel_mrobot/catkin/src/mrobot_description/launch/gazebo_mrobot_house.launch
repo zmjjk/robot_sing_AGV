@@ -9,6 +9,6 @@
 			<arg name="world_name" value="$(find mrobot_description)/worlds/3floor_with_column.world" />
 	    </include>
 	
-	    <!-- 在 gazebo 中显示机器人模型 -->
-	    <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model mycar -param robot_description"  />
+    <!-- 在 gazebo 中显示机器人模型，初始位置与轨迹起点对齐 -->
+    <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model mycar -param robot_description -x 13.5 -y 6.0 -z 0.0 -Y 2.38"  />
 </launch>

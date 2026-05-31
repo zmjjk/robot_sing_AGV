@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+    双车并排 URDF
+    两辆车通过 fixed joint 固定在一起，共享同一个 base_footprint（agv1）
+    agv2 相对 agv1 在 Y 方向偏移 1.1m（车宽0.906 + 轮厚0.05 + 间隙0.144）
+
+    话题：
+      /agv1/cmd_vel  /agv1/odom  — 控制整体运动（agv2 固定跟随）
+      /agv2/cmd_vel  /agv2/odom  — 预留，双车独立控制时使用
+-->
+<robot name="dual_mrobot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- 引入带 prefix 的本体宏 -->
+    <xacro:include filename="$(find mrobot_description)/urdf/mrobot_body_prefixed.xacro"/>
+
+    <!-- 引入传感器（只给 agv1 装，避免话题冲突；如需双车传感器可复制并加前缀） -->
+    <xacro:include filename="$(find mrobot_description)/urdf/mrobot_head.xacro"/>
+
+    <!-- ══ AGV1：主车 ══ -->
+    <xacro:mrobot_body_prefixed prefix="agv1" ox="0" oy="0" parent=""/>
+
+    <!-- ══ AGV2：独立根节点，TF 由 traj_executor 单独发布 ══ -->
+    <xacro:mrobot_body_prefixed prefix="agv2" ox="0" oy="0" parent=""/>
+
+</robot>

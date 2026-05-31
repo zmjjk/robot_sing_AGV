@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+    单车实例化包装文件，供 viz_only.launch 使用
+    参数：prefix (agv1 或 agv2)
+-->
+<robot name="mrobot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:arg name="prefix" default="agv1"/>
+
+    <!-- 引入惯性矩阵宏（robot_head.xacro 里定义） -->
+    <xacro:include filename="$(find mrobot_description)/urdf/mrobot_head.xacro"/>
+
+    <!-- 引入带 prefix 的本体宏 -->
+    <xacro:include filename="$(find mrobot_description)/urdf/mrobot_body_prefixed.xacro"/>
+
+    <!-- 实例化单车 -->
+    <xacro:mrobot_body_prefixed prefix="$(arg prefix)" ox="0" oy="0" parent=""/>
+
+</robot>

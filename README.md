@@ -2,7 +2,7 @@
 ### 注意：
 	1. 机器人名暂为mrobot，后期应改为AGV
 	2. 雷达融合后的激光话题名为/scan，而非/scan_multi，话题设置在laser_multi_merger.launch、laser_multi_merger.cpp（131行，默认为/scan_multi）文件中设置
-	3. amcl、path_plan等运行时要求/scan话题，因此要先运行雷达融合节点
+	3. amcl、path_plan等运行时要求/scan话题，因此要先运行雷达融合节点：roslaunch mrobot_laser_merge  laserscan_multi_merger.launch
 	4. 虚拟机在标定d435i时需要eigen3，且安装目录为：/usr/local/include/eigen3，而非雷达融合代码编译文件中包含的eigen3默认安装路径，所以若编译时报错有关eigen3问题，应修改编译文件中的eigen3安装路径。
         5. 若遇到以下提示编码出错等问题：则将/opt/ros/melodic/lib/python2.7/dist-packages/sitecustomize.py 文件的注释删除。
 	   此文件为自建文件，目的为将 python2.7 环境的编码方式由 ASCII 改为 Unicode，python3 不存在此问题

@@ -1,0 +1,25 @@
+<launch>
+    <node pkg="agv_traj_executor"
+          type="traj_executor.py"
+          name="traj_executor"
+          output="screen">
+
+        <param name="csv_path"   value="/home/guoxuan/singel_AGV/单车优化后轨迹修正后.csv"/>
+        <param name="frame_id"   value="map"/>
+
+        <!-- 主车命名空间，单车模式留空 -->
+        <param name="robot_ns"   value=""/>
+        <!-- 从车命名空间 -->
+        <param name="robot_ns2"  value="agv2"/>
+        <!-- true=双车模式，false=单车模式 -->
+        <param name="dual_mode"  value="false"/>
+
+        <!-- true=驱动小车，false=只在RViz显示轨迹 -->
+        <param name="execute"       value="true"/>
+        <param name="loop_hz"       value="10.0"/>
+        <param name="max_vel"       value="0.5"/>
+        <param name="max_omega"     value="1.0"/>
+        <!-- 单车模式下 agv2 相对 agv1 的 Y 偏移（米） -->
+        <param name="formation_dy"  value="1.0"/>
+    </node>
+</launch>

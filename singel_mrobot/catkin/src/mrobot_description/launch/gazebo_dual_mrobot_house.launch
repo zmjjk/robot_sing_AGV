@@ -1,0 +1,30 @@
+<launch>
+    <!-- 加载双车 URDF -->
+    <param name="robot_description"
+           command="$(find xacro)/xacro $(find mrobot_description)/urdf/dual_mrobot.xacro"/>
+
+    <!-- 启动 Gazebo 仿真环境 -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find mrobot_description)/worlds/3floor_with_column.world"/>
+        <arg name="gui"     value="true"/>
+        <arg name="verbose" value="false"/>
+    </include>
+
+    <!-- Spawn 双车模型（初始位置由 start_sim.py 动态生成时覆盖此文件）-->
+    <arg name="init_x" default="0.0"/>
+    <arg name="init_y" default="0.0"/>
+    <arg name="init_Y" default="0.0"/>
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_dual_mrobot"
+          args="-urdf -model dual_mrobot -param robot_description
+                -x $(arg init_x) -y $(arg init_y) -z 0.0 -Y $(arg init_Y)"
+          output="screen"/>
+
+    <!-- 发布 TF（robot_state_publisher 读取 robot_description 自动发布所有 link 的 TF）-->
+    <node pkg="robot_state_publisher" type="robot_state_publisher"
+          name="robot_state_publisher" output="screen">
+        <param name="publish_frequency" value="50.0"/>
+    </node>
+    <node pkg="joint_state_publisher" type="joint_state_publisher"
+          name="joint_state_publisher"/>
+
+</launch>

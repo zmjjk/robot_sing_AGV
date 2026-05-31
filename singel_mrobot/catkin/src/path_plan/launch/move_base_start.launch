@@ -1,5 +1,10 @@
 <launch>
     <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen" clear_params="true">
+        <!--小巨同学：https://github.com/Grizi-ju/better_astar_global_planner-->
+        <!-- BAstar 插件段错误，暂时使用默认 navfn 规划器 -->
+        <!-- <param name="base_global_planner" value="BAstar_planner/BAstarPlannerROS"/> -->
+        <param name="base_global_planner" value="navfn/NavfnROS"/>
+
         <rosparam file="$(find path_plan)/param/costmap_common_params.yaml" command="load" ns="global_costmap" />
         <rosparam file="$(find path_plan)/param/costmap_common_params.yaml" command="load" ns="local_costmap" />
         <rosparam file="$(find path_plan)/param/local_costmap_params.yaml" command="load" />

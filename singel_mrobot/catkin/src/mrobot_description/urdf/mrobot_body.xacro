@@ -39,10 +39,10 @@
 
     <xacro:macro name="mrobot_body">
         <material name="green">
-            <color rgba="0.0 0.8 0.0 0.5"/>
+            <color rgba="0.0 0.8 0.0 1.0"/>
         </material>
         <material name="yellow">
-            <color rgba="1 0.4 0 0.5"/>
+            <color rgba="1 0.4 0 1.0"/>
         </material>
         <material name="black">
             <color rgba="0 0 0 0.95"/>
@@ -98,7 +98,7 @@
                     <box size="${base_link_up_length} ${base_link_up_width} ${base_link_up_height}" />
                 </geometry>
                 <material name="yellow">
-                    <color rgba="1 0.4 0 0.5"/>
+                    <color rgba="1 0.4 0 1.0"/>
                 </material>
             </visual>
 

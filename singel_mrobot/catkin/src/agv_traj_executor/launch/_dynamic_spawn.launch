@@ -1,0 +1,32 @@
+<launch>
+    <!-- 双车模式：agv1/agv2 各自独立 spawn，朝向一致 -->
+    <!-- 由 start_sim.py 自动生成，agv1: x=9.3041 y=-0.7181 theta=2.3719 -->
+    <!--                           agv2: x=10.6959 y=0.7181 theta=2.3719 -->
+    <arg name="gui"     default="true"/>
+    <arg name="verbose" default="false"/>
+
+    <!-- 启动 Gazebo 世界 -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find mrobot_description)/worlds/3floor_with_column.world"/>
+        <arg name="gui"     value="$(arg gui)"/>
+        <arg name="verbose" value="$(arg verbose)"/>
+    </include>
+
+    <!-- agv1：主车 -->
+    <param name="agv1_description"
+           command="$(find xacro)/xacro $(find mrobot_description)/urdf/single_mrobot.xacro prefix:=agv1"/>
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_agv1"
+          args="-urdf -model agv1 -param agv1_description
+                -x 9.3041 -y -0.7181 -z 0.0 -Y 2.3719"
+          output="screen"/>
+
+    <!-- agv2：从车 -->
+    <param name="agv2_description"
+           command="$(find xacro)/xacro $(find mrobot_description)/urdf/single_mrobot.xacro prefix:=agv2"/>
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_agv2"
+          args="-urdf -model agv2 -param agv2_description
+                -x 10.6959 -y 0.7181 -z 0.0 -Y 2.3719"
+          output="screen"/>
+
+    <!-- TF：由 traj_executor 的 tf 线程发布，此处不启动 robot_state_publisher -->
+</launch>

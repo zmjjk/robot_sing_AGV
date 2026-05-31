@@ -1,0 +1,31 @@
+<launch>
+    <node pkg="agv_traj_executor"
+          type="traj_tracker.py"
+          name="traj_tracker"
+          output="screen">
+
+        <!-- CSV 路径 -->
+        <param name="csv_path"   value="/home/guoxuan/singel_AGV/singel_mrobot/catkin/src/agv_traj_executor/data/trajectory.csv"/>
+
+        <!-- 坐标系 -->
+        <param name="frame_id"   value="map"/>
+
+        <!-- 机器人话题前缀，单车留空 -->
+        <param name="robot_ns"   value=""/>
+
+        <!-- 前视距离(m)：越大轨迹越平滑但偏差越大，建议 1.0~2.0 -->
+        <param name="lookahead"  value="1.5"/>
+
+        <!-- 最大线速度 m/s -->
+        <param name="max_vel"    value="0.3"/>
+
+        <!-- 最大角速度 rad/s -->
+        <param name="max_omega"  value="1.0"/>
+
+        <!-- 到达终点的距离容差 m -->
+        <param name="goal_tol"   value="0.3"/>
+
+        <!-- 控制频率 Hz -->
+        <param name="loop_hz"    value="20.0"/>
+    </node>
+</launch>
